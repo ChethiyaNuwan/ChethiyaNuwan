@@ -1,0 +1,46 @@
+name: Update GitHub Profile Stats
+
+on:
+  schedule:
+    - cron: "0 0 * * *" # Runs once daily at 00:00 UTC
+  workflow_dispatch: # Allows manual runs from the Actions tab
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Generate stats card SVG
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: stats
+          options: username=chethiyanuwan&show_icons=true&locale=en&theme=gruvbox&hide_border=true&rank_icon=github
+          path: profile/stats.svg
+          token: ${{ secrets.PROFILE_STATS_TOKEN }}
+          fail_on_error: true
+
+      - name: Generate top languages card SVG
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: top-langs
+          options: username=chethiyanuwan&show_icons=true&locale=en&layout=compact&theme=gruvbox&hide_border=true
+          path: profile/top-langs.svg
+          token: ${{ secrets.PROFILE_STATS_TOKEN }}
+          fail_on_error: true
+
+      - name: Commit and push updated SVGs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add profile/stats.svg profile/top-langs.svg
+          if git diff --staged --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "chore: update GitHub profile stats SVGs"
+            git push
+          fi
