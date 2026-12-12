@@ -11,7 +11,7 @@ I'm a software engineer, turning ideas into reality. I thrive on the entire deve
 
 <p align="center" style="display:flex; justify-content:center; flex-wrap:wrap">
 <!--     <img height="190px" src="https://streak-stats.demolab.com?user=chethiyanuwan&hide_border=true" alt="GitHub Streak" /><br/> -->
-    <img height="190px" src="https://github-readme-stats.vercel.app/api?username=chethiyanuwan&show_icons=true&locale=en&theme=gruvbox&hide_border=true&rank_icon=github" alt="chethiyanuwan" />
+    <img height="165px" src="https://github-readme-stats.vercel.app/api?username=chethiyanuwan&show_icons=true&locale=en&theme=gruvbox&hide_border=true&rank_icon=github" alt="chethiyanuwan" />
     <img height="250px" src="https://github-readme-stats.vercel.app/api/top-langs?username=chethiyanuwan&show_icons=true&locale=en&layout=compact&theme=gruvbox&hide_border=true" alt="chethiyanuwan" />
 </p>
 
